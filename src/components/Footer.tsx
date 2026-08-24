@@ -41,12 +41,14 @@ export default function Footer() {
               >
                 About
               </Link>
-              <Link
-                to="/shardscript-info/docs"
+              <a
+                href="https://shardscript-docs.mintlify.site/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200"
               >
                 Documentation
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -64,12 +66,14 @@ export default function Footer() {
               >
                 GitHub
               </a>
-              <Link
-                to="/shardscript-info/docs"
+              <a
+                href="https://shardscript-docs.mintlify.site/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200"
               >
                 Documentation
-              </Link>
+              </a>
             </div>
           </div>
 

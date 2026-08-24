@@ -33,10 +33,11 @@ export default function Navigation() {
   const navLinks = [
     { to: '/shardscript-info/', label: 'Home' },
     { to: '/shardscript-info/about', label: 'About' },
-    { to: '/shardscript-info/docs', label: 'Documentation' },
+    { to: 'https://shardscript-docs.mintlify.site/', label: 'Docs', external: true },
   ]
 
   const isActive = (path: string) => {
+    if (path.startsWith('http')) return false
     if (path === '/shardscript-info/') return location.pathname === '/shardscript-info/'
     return location.pathname.startsWith(path)
   }
@@ -65,31 +66,45 @@ export default function Navigation() {
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`relative font-inter text-sm font-medium tracking-wide transition-colors duration-200 ${
-                  isActive(link.to)
-                    ? 'text-text-primary'
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {link.label}
-                {isActive(link.to) && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-burgundy" />
-                )}
-              </Link>
-            ))}
+            {navLinks.map((link) =>
+              link.external ? (
+                <a
+                  key={link.to}
+                  href={link.to}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative font-inter text-sm font-medium tracking-wide transition-colors duration-200 text-text-secondary hover:text-text-primary"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`relative font-inter text-sm font-medium tracking-wide transition-colors duration-200 ${
+                    isActive(link.to)
+                      ? 'text-text-primary'
+                      : 'text-text-secondary hover:text-text-primary'
+                  }`}
+                >
+                  {link.label}
+                  {isActive(link.to) && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-burgundy" />
+                  )}
+                </Link>
+              )
+            )}
           </div>
 
           {/* CTA Button */}
-          <Link
-            to="/shardscript-info/docs"
+          <a
+            href="https://shardscript-docs.mintlify.site/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden md:inline-flex items-center px-6 py-2.5 rounded-button bg-burgundy text-text-primary font-space text-sm font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-burgundy-dark hover:shadow-glowBurgundy hover:-translate-y-0.5"
           >
-            Get Started
-          </Link>
+            Docs
+          </a>
 
           {/* Mobile Menu Button */}
           <button
@@ -112,25 +127,40 @@ export default function Navigation() {
           >
             <X size={24} />
           </button>
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`font-space text-2xl font-semibold transition-colors duration-200 ${
-                isActive(link.to) ? 'text-burgundy-light' : 'text-text-primary'
-              }`}
-              onClick={() => setMobileOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            to="/shardscript-info/docs"
+          {navLinks.map((link) =>
+            link.external ? (
+              <a
+                key={link.to}
+                href={link.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-space text-2xl font-semibold transition-colors duration-200 text-text-primary"
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`font-space text-2xl font-semibold transition-colors duration-200 ${
+                  isActive(link.to) ? 'text-burgundy-light' : 'text-text-primary'
+                }`}
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
+          <a
+            href="https://shardscript-docs.mintlify.site/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-4 px-8 py-3 rounded-button bg-burgundy text-text-primary font-space text-sm font-semibold uppercase tracking-widest"
             onClick={() => setMobileOpen(false)}
           >
-            Get Started
-          </Link>
+            Docs
+          </a>
         </div>
       )}
     </>

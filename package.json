@@ -4,9 +4,8 @@
   "version": "0.5.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run docs:manifest && vite",
-    "build": "npm run docs:manifest && tsc -b && vite build && tsx scripts/copy-404.ts",
-    "docs:manifest": "tsx scripts/build-docs-manifest.ts",
+    "dev": "vite",
+    "build": "tsc -b && vite build && tsx scripts/copy-404.ts",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -130,12 +130,14 @@ export default function Home() {
 
           <ScrollReveal delay={0.3}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/shardscript-info/docs"
+              <a
+                href="https://shardscript-docs.mintlify.site/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="px-8 py-3.5 rounded-button bg-burgundy text-text-primary font-space text-sm font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-burgundy-dark hover:shadow-glowBurgundy hover:-translate-y-0.5"
               >
                 Get Started
-              </Link>
+              </a>
               <Link
                 to="/shardscript-info/about"
                 className="px-8 py-3.5 rounded-button border border-border-light text-text-primary font-space text-sm font-semibold uppercase tracking-widest transition-all duration-300 hover:border-gold hover:text-gold hover:bg-[rgba(212,160,23,0.05)]"
@@ -321,12 +323,14 @@ export default function Home() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.2}>
-            <Link
-              to="/shardscript-info/docs"
+            <a
+              href="https://shardscript-docs.mintlify.site/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block mt-8 px-10 py-4 rounded-button bg-burgundy text-text-primary font-space text-base font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-burgundy-dark hover:shadow-glowBurgundy hover:-translate-y-0.5"
             >
               Documentation
-            </Link>
+            </a>
           </ScrollReveal>
         </div>
       </section>
