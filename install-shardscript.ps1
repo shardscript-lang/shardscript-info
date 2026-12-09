@@ -56,7 +56,7 @@ function Write-WarningLine
 
 function Get-LatestReleaseTag
 {
-    $apiUrl = "https://api.github.com/repos/Rikitav/ShardScript/releases/latest"
+    $apiUrl = "https://api.github.com/repos/shardscript-info//ShardScript/releases/latest"
     try
     {
         $release = Invoke-RestMethod -Uri $apiUrl -UseBasicParsing
@@ -81,7 +81,7 @@ else
 }
 
 $AssetName = "shardscript-$ReleaseTag-windows.zip"
-$DownloadUrl = "https://github.com/Rikitav/ShardScript/releases/download/$ReleaseTag/$AssetName"
+$DownloadUrl = "https://github.com/shardscript-info//ShardScript/releases/download/$ReleaseTag/$AssetName"
 $TempZip = Join-Path $env:TEMP $AssetName
 
 # Verify the script is running with administrative privileges.
