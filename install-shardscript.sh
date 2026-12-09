@@ -61,7 +61,7 @@ EOF
 done
 
 fetch_latest_tag() {
-    local api_url="https://api.github.com/repos/Rikitav/ShardScript/releases/latest"
+    local api_url="https://api.github.com/repos/shardscript-info//ShardScript/releases/latest"
     local tag
     tag="$(curl -fsSL "$api_url" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
     if [[ -z "$tag" ]]; then
@@ -79,7 +79,7 @@ else
 fi
 
 ASSET_NAME="shardscript-${RELEASE_TAG}-linux.tar.gz"
-DOWNLOAD_URL="https://github.com/Rikitav/ShardScript/releases/download/${RELEASE_TAG}/${ASSET_NAME}"
+DOWNLOAD_URL="https://github.com/shardscript-info//ShardScript/releases/download/${RELEASE_TAG}/${ASSET_NAME}"
 
 # Root privileges are required to write to /opt, /usr/local/bin, and /etc/profile.d.
 if [[ "$EUID" -ne 0 ]]; then
