@@ -59,7 +59,7 @@ export default function Footer() {
             </h4>
             <div className="flex flex-col gap-2.5">
               <a
-                href="https://github.com/Rikitav/ShardScript"
+                href="https://github.com/shardscript-lang/ShardScript"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200"
@@ -84,7 +84,7 @@ export default function Footer() {
             </h4>
             <div className="flex items-center gap-4">
               <a
-                href="https://github.com/Rikitav/ShardScript"
+                href="https://github.com/shardscript-lang/ShardScript"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-text-muted hover:text-gold transition-colors duration-200"
